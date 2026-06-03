@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EkoKintsugi — Interactive Customer Experience</title>
+  <!-- Google Fonts: Outfit, Playfair Display & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <div class="loader-logo font-serif">🌿 EKOKINTSUGI</div>
+      <div class="loader-text font-mono">INITIALIZING GREEN LEDGER...</div>
+    </div>
+  </div>
+
+  <!-- STORY BRIEFING THEATER -->
+  <div id="briefing-theater" class="theater-overlay">
+    <!-- Active Interaction Canvas Background -->
+    <canvas id="theater-particles"></canvas>
+    
+    <!-- Gold Ambient Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="theater-content">
+      <!-- Header / Logo -->
+      <header class="theater-header">
+        <div class="logo">
+          <div class="logo-row">
+            <svg class="brand-logo-svg" viewBox="0 0 40 40" width="28" height="28" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="#C5A880" stroke-width="1.5" />
+              <path d="M14 26 C14 20, 20 14, 26 14" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round" />
+              <path d="M16 24 L22 22 M22 22 L24 16 M22 22 L26 26" stroke="#C5A880" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="gold-text font-serif">EkoKintsugi</span>
+          </div>
+          <span class="logo-sub font-mono">CIRCULAR BRIEFING</span>
+        </div>
+        <button id="skip-btn" class="skip-btn font-mono">SKIP <i data-lucide="arrow-right"></i></button>
+      </header>
+
+      <!-- Slides Wrapper -->
+      <div class="slides-container">
+        <!-- Slide 1: Welcome -->
+        <div class="story-slide active" data-slide="1">
+          <p class="slide-badge font-mono">INTRODUCTION</p>
+          <h2 class="slide-title font-serif">From Waste to <em>Luxury</em>.</h2>
+          <p class="slide-body">See how discarded fashion scraps are transformed into high-end circular accessories. Watch the journey unfold automatically.</p>
+          <div class="interactive-instruction font-mono"><i data-lucide="sparkles" class="inline w-3 h-3 text-gold"></i> JOURNEY STARTING...</div>
+        </div>
+
+        <!-- Slide 2: Step 1: Rescue -->
+        <div class="story-slide" data-slide="2">
+          <p class="slide-badge font-mono text-red">STEP 1 / RESCUE</p>
+          <h2 class="slide-title font-serif">Gather the <em>Offcuts</em>.</h2>
+          <p class="slide-body">We intercept leftover premium leather scraps from fashion factory bins, saving them before they are burned or buried.</p>
+          <div class="interactive-instruction font-mono">
+            <i data-lucide="loader" class="inline w-3 h-3 text-gold animate-spin"></i>
+            RECLAIMING LEATHER WASTE FROM FACTORIES...
+          </div>
+        </div>
+
+        <!-- Slide 3: Step 2: Trim -->
+        <div class="story-slide" data-slide="3">
+          <p class="slide-badge font-mono text-gold">STEP 2 / TRIM & SHAPE</p>
+          <h2 class="slide-title font-serif">Form the <em>Mosaic</em>.</h2>
+          <p class="slide-body">Raw offcuts are cleaned and precision-cut into clean geometric shapes ready for placement.</p>
+          <div class="interactive-instruction font-mono">
+            <i data-lucide="scissors" class="inline w-3 h-3 text-gold"></i>
+            TRIMMING RAW OFFCUTS INTO MOSAIC TILES...
+          </div>
+        </div>
+
+        <!-- Slide 4: Step 3: Join -->
+        <div class="story-slide" data-slide="4">
+          <p class="slide-badge font-mono">STEP 3 / RESIN FUSION</p>
+          <h2 class="slide-title font-serif">The <em>Kintsugi</em> Seal.</h2>
+          <p class="slide-body">Inspired by Japanese restoration, we weld the leather shards together using organic, gold-tinted bio-resin.</p>
+          <div class="interactive-instruction font-mono">
+            <i data-lucide="sparkles" class="inline w-3 h-3 text-gold"></i>
+            FUSING MOSAIC EDGES WITH GOLD BIO-RESIN...
+          </div>
+        </div>
+
+        <!-- Slide 5: Step 4: Stitch -->
+        <div class="story-slide" data-slide="5">
+          <p class="slide-badge font-mono text-green">STEP 4 / HEMP STITCHING</p>
+          <h2 class="slide-title font-serif">Assemble the <em>Bag</em>.</h2>
+          <p class="slide-body">The new circular leather sheet is hand-stitched using local organic hemp thread, creating a robust luxury bag.</p>
+          <div class="interactive-instruction font-mono">
+            <i data-lucide="needle" class="inline w-3 h-3 text-gold"></i>
+            HAND-STITCHING SHARDS WITH HEMP THREAD...
+          </div>
+        </div>
+
+        <!-- Slide 6: Step 5: Impact -->
+        <div class="story-slide" data-slide="6">
+          <p class="slide-badge font-mono text-green">STEP 5 / CARBON Dividend</p>
+          <h2 class="slide-title font-serif">Sprout the <em>Reforest</em>.</h2>
+          <p class="slide-body">Every item funds a tree planting in Agra, India, depositing carbon credits directly into your wallet.</p>
+          <div class="interactive-instruction font-mono">
+            <i data-lucide="leaf" class="inline w-3 h-3 text-green"></i>
+            SEQUESTERING CO₂ & CREDITING WALLET (+0.050 CC)...
+          </div>
+        </div>
+      </div>
+
+      <!-- Theater Footer Controls -->
+      <footer class="theater-footer">
+        <div class="controls-left">
+          <button id="play-pause-btn" class="control-btn" aria-label="Play or Pause"><i data-lucide="pause"></i></button>
+          <div class="slide-dots">
+            <span class="dot active" data-go="1"></span>
+            <span class="dot" data-go="2"></span>
+            <span class="dot" data-go="3"></span>
+            <span class="dot" data-go="4"></span>
+            <span class="dot" data-go="5"></span>
+            <span class="dot" data-go="6"></span>
+          </div>
+        </div>
+        
+        <!-- Timeline Progress Bar -->
+        <div class="progress-bar-container">
+          <div id="briefing-progress" class="progress-bar"></div>
+        </div>
+
+        <div class="controls-right font-mono">
+          <span id="timer-display">00:00</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app-container" class="app-layout hidden">
+    
+    <!-- Mobile Sticky Top Bar -->
+    <header class="mobile-header">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="28" height="28" fill="none" class="inline mr-2">
+          <circle cx="20" cy="20" r="18" stroke="#C5A880" stroke-width="1.5" />
+          <path d="M14 26 C14 20, 20 14, 26 14" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round" />
+          <path d="M16 24 L22 22 M22 22 L24 16 M22 22 L26 26" stroke="#C5A880" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span class="font-serif gold-text">EkoKintsugi</span>
+      </div>
+      <span class="font-mono text-xs text-accent">CITIZEN #GUEST</span>
+    </header>
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#C5A880" stroke-width="1.5" />
+            <path d="M14 26 C14 20, 20 14, 26 14" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round" />
+            <path d="M16 24 L22 22 M22 22 L24 16 M22 22 L26 26" stroke="#C5A880" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <div class="brand-text">
+            <h1 class="font-serif">EkoKintsugi</h1>
+            <p class="font-mono">CITIZEN HUB</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="nav-item active" data-tab="calculator">
+          <i data-lucide="calculator"></i>
+          <span>IMPACT CALCULATOR</span>
+        </button>
+        <button class="nav-item" data-tab="map">
+          <i data-lucide="map"></i>
+          <span>AGRA REFOREST MAP</span>
+        </button>
+        <button class="nav-item" data-tab="wallet">
+          <i data-lucide="wallet"></i>
+          <span>GREEN WALLET</span>
+        </button>
+        <button class="nav-item" data-tab="blueprint">
+          <i data-lucide="layers"></i>
+          <span>PRODUCT BLUEPRINT</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="replay-btn" class="secondary-btn w-full font-mono mb-4">
+          <i data-lucide="refresh-cw"></i> REPLAY BRIEFING
+        </button>
+        <div class="user-card">
+          <div class="avatar">AV</div>
+          <div class="user-info">
+            <h4 class="font-serif">Artisan Voyager</h4>
+            <p class="font-mono">CITIZEN #GUEST</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area Viewport -->
+    <main class="content-viewport">
+      
+      <!-- TAB 1: IMPACT CALCULATOR -->
+      <section id="tab-calculator" class="tab-panel active">
+        <div class="panel-header">
+          <span class="panel-badge font-mono">SANDBOX SYSTEM</span>
+          <h2 class="panel-title font-serif">Environmental Sandbox</h2>
+          <p class="panel-desc text-muted">Adjust selection quantities to audit carbon offsets, waste diversion, and sponsored reforest coordinates.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <!-- Sliders Box -->
+          <div class="glass-card p-6 space-y-6">
+            <h3 class="card-subtitle font-mono">SIMULATION CONTROLS</h3>
+            
+            <!-- Item 1: Bags -->
+            <div class="input-slider-group">
+              <div class="slider-details">
+                <span class="slider-name font-serif"><i data-lucide="shopping-bag" class="text-gold"></i> Leather Bags</span>
+                <span id="val-bags" class="slider-val font-mono">1</span>
+              </div>
+              <input type="range" id="slider-bags" min="0" max="10" value="1" class="slider">
+              <span class="slider-stats font-mono">4.8 kg CO₂ • 1.1 kg Waste saved per item</span>
+            </div>
+
+            <!-- Item 2: Footwear -->
+            <div class="input-slider-group">
+              <div class="slider-details">
+                <span class="slider-name font-serif">👟 Patchwork Shoes</span>
+                <span id="val-shoes" class="slider-val font-mono">0</span>
+              </div>
+              <input type="range" id="slider-shoes" min="0" max="10" value="0" class="slider">
+              <span class="slider-stats font-mono">4.4 kg CO₂ • 0.90 kg Waste saved per item</span>
+            </div>
+
+            <!-- Item 3: Jackets -->
+            <div class="input-slider-group">
+              <div class="slider-details">
+                <span class="slider-name font-serif">🧥 Mosaic Jackets</span>
+                <span id="val-jackets" class="slider-val font-mono">0</span>
+              </div>
+              <input type="range" id="slider-jackets" min="0" max="5" value="0" class="slider">
+              <span class="slider-stats font-mono">9.8 kg CO₂ • 2.2 kg Waste saved per item</span>
+            </div>
+
+            <!-- Item 4: Wallets & Belts -->
+            <div class="input-slider-group">
+              <div class="slider-details">
+                <span class="slider-name font-serif">💼 Fine Accessories</span>
+                <span id="val-wallets" class="slider-val font-mono">0</span>
+              </div>
+              <input type="range" id="slider-wallets" min="0" max="15" value="0" class="slider">
+              <span class="slider-stats font-mono">1.2 kg CO₂ • 0.15 kg Waste saved per item</span>
+            </div>
+          </div>
+
+          <!-- Impact Metrics Ticker -->
+          <div class="space-y-6">
+            <div class="glass-card bg-accent-glow p-6 text-center relative overflow-hidden">
+              <div class="metrics-grid">
+                <!-- CO2 Saved -->
+                <div class="metric-card">
+                  <div class="metric-icon"><i data-lucide="trending-down"></i></div>
+                  <div class="metric-value font-serif"><span id="metric-co2">0.0</span> <span class="unit">KG</span></div>
+                  <div class="metric-label font-mono">CO₂ PREVENTED</div>
+                </div>
+
+                <!-- Waste Diverted -->
+                <div class="metric-card">
+                  <div class="metric-icon"><i data-lucide="recycle"></i></div>
+                  <div class="metric-value font-serif"><span id="metric-waste">0.0</span> <span class="unit">KG</span></div>
+                  <div class="metric-label font-mono">WASTE DIVERTER</div>
+                </div>
+
+                <!-- Trees Planted -->
+                <div class="metric-card">
+                  <div class="metric-icon text-green"><i data-lucide="tree-pine"></i></div>
+                  <div class="metric-value font-serif"><span id="metric-trees">0</span> <span class="unit">UNITS</span></div>
+                  <div class="metric-label font-mono">TREES FUNDED</div>
+                </div>
+
+                <!-- Carbon Credits -->
+                <div class="metric-card">
+                  <div class="metric-icon text-gold"><i data-lucide="coins"></i></div>
+                  <div class="metric-value font-serif"><span id="metric-credits">0.000</span> <span class="unit">CC</span></div>
+                  <div class="metric-label font-mono">EARNED WALLET</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equivalence Panel -->
+            <div class="glass-card p-6">
+              <h3 class="card-subtitle font-mono mb-4">ECOLOGICAL EQUIVALENTS</h3>
+              <div class="equivalence-list">
+                <div class="eq-item">
+                  <span class="eq-icon"><i data-lucide="car"></i></span>
+                  <div class="eq-details">
+                    <h4 id="eq-driving" class="font-serif">0 miles</h4>
+                    <p class="font-mono text-muted text-xxs">OFF ROAD DRIVING AVOIDED</p>
+                  </div>
+                </div>
+                <div class="eq-item">
+                  <span class="eq-icon text-blue"><i data-lucide="droplet"></i></span>
+                  <div class="eq-details">
+                    <h4 id="eq-bottles" class="font-serif">0 bottles</h4>
+                    <p class="font-mono text-muted text-xxs">SINGLE-USE PLASTIC WATER BOTTLES SAVED</p>
+                  </div>
+                </div>
+                <div class="eq-item">
+                  <span class="eq-icon text-yellow"><i data-lucide="zap"></i></span>
+                  <div class="eq-details">
+                    <h4 id="eq-charge" class="font-serif">0 hours</h4>
+                    <p class="font-mono text-muted text-xxs">SMARTPHONE CHARGING HOURS GENERATED</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AGRA REFORESTATION MAP -->
+      <section id="tab-map" class="tab-panel">
+        <div class="panel-header">
+          <span class="panel-badge font-mono">MAP REGISTRY</span>
+          <h2 class="panel-title font-serif">Agra Reforest Coordinate Map</h2>
+          <p class="panel-desc text-muted">Tap empty coordinate plots (tiny dots) to inspect slots or plant seeds with your carbon credit dividends.</p>
+        </div>
+
+        <div class="map-layout">
+          <!-- Canvas Grid -->
+          <div class="glass-card p-4 flex flex-col items-center">
+            <div class="grid-container">
+              <canvas id="reforest-map-canvas" width="500" height="320"></canvas>
+            </div>
+            <div class="map-legend font-mono mt-4">
+              <span class="legend-item"><span class="color-dot seed"></span> Seed</span>
+              <span class="legend-item"><span class="color-dot sapling"></span> Sapling</span>
+              <span class="legend-item"><span class="color-dot tree"></span> Tree</span>
+              <span class="legend-item"><span class="color-dot empty"></span> Empty</span>
+            </div>
+          </div>
+
+          <!-- Inspector Side Panel -->
+          <div class="glass-card p-6 flex flex-col justify-between">
+            <div class="inspector-header">
+              <h3 class="card-subtitle font-mono">SLOT INSPECTOR</h3>
+              <div id="inspector-content" class="space-y-4 mt-4">
+                <p class="text-muted italic text-sm">Select any plot on the coordinate grid to inspect growth progress.</p>
+              </div>
+            </div>
+
+            <div class="interactive-actions border-t border-border pt-4 mt-6">
+              <button id="plant-seed-btn" class="primary-btn w-full">
+                <i data-lucide="leaf"></i> PLANT SEED (DEDUCT 0.010 CC)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GREEN CREDIT WALLET -->
+      <section id="tab-wallet" class="tab-panel">
+        <div class="panel-header">
+          <span class="panel-badge font-mono">DIGITAL LEDGER</span>
+          <h2 class="panel-title font-serif">Carbon Credits Vault</h2>
+          <p class="panel-desc text-muted">Earn Carbon Credits (CC) inside the sandbox, and redeem them for store codes.</p>
+        </div>
+
+        <div class="wallet-layout">
+          <!-- Glassmorphic Card Showcase -->
+          <div class="glass-card p-6 flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="card-3d-wrapper">
+              <div id="eco-credit-card" class="eco-credit-card">
+                <div class="card-face front">
+                  <div class="card-chip"></div>
+                  <div class="card-logo font-serif">🌿 EkoKintsugi</div>
+                  <div class="card-balance">
+                    <span class="card-lbl font-mono">CARBON BALANCE</span>
+                    <h3 class="card-val font-serif"><span id="card-credits-display">0.000</span> <span class="cc-lbl">CC</span></h3>
+                  </div>
+                  <div class="card-footer font-mono">
+                    <div>
+                      <span class="card-lbl">CITIZEN</span>
+                      <span class="card-info text-xs">ARTISAN VOYAGER</span>
+                    </div>
+                    <div>
+                      <span class="card-lbl">LEDGER ID</span>
+                      <span class="card-info text-xs">0x71C...GUEST</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-face back">
+                  <div class="magnetic-strip"></div>
+                  <div class="signature-area font-mono">EK-2026-ACTIVE-CERT</div>
+                  <div class="card-desc font-mono">Verified carbon sequestration equivalency. Fully relocatable standalone ledger.</div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-muted font-mono mt-4"><i data-lucide="refresh-cw" class="inline w-3 h-3"></i> Tap the card to flip and verify signatures.</p>
+          </div>
+
+          <!-- Transaction Ledger & Coupon Center -->
+          <div class="space-y-6">
+            <!-- Ledger Records -->
+            <div class="glass-card p-6">
+              <h3 class="card-subtitle font-mono mb-4">TX HISTORY</h3>
+              <div id="ledger-history-list" class="ledger-list font-mono text-xs">
+                <!-- Javascript will insert mock history items here -->
+              </div>
+            </div>
+
+            <!-- Redemption Center -->
+            <div class="glass-card p-6">
+              <h3 class="card-subtitle font-mono mb-4">REDEEM STORE DISCOUNTS</h3>
+              <div class="redemptions-grid">
+                <div class="redeem-box">
+                  <h4 class="font-serif">10% Store Discount</h4>
+                  <p class="font-mono text-muted text-xxs mb-3">Claim a 10% promo coupon code</p>
+                  <button class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.020" data-reward="EKO10-MOCK">REDEEM (0.020 CC)</button>
+                </div>
+                <div class="redeem-box">
+                  <h4 class="font-serif">Agra Reserve Tree Tag</h4>
+                  <p class="font-mono text-muted text-xxs mb-3">Add a customized name tag</p>
+                  <button class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.050" data-reward="TREETAG-MOCK">REDEEM (0.050 CC)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRODUCT BLUEPRINT -->
+      <section id="tab-blueprint" class="tab-panel">
+        <div class="panel-header">
+          <span class="panel-badge font-mono">ANATOMY AUDIT</span>
+          <h2 class="panel-title font-serif">Circular Bag Schematic</h2>
+          <p class="panel-desc text-muted">Tap on the gold pulsating anchors to examine material compositions and offset metrics.</p>
+        </div>
+
+        <div class="blueprint-layout">
+          <!-- Blueprint Vector Graphic -->
+          <div class="glass-card p-4 flex items-center justify-center relative">
+            <div class="blueprint-vector-wrapper">
+              <svg viewBox="0 0 400 300" class="blueprint-svg">
+                <defs>
+                  <pattern id="blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(197, 168, 128, 0.08)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#blueprint-grid)" />
+
+                <!-- Bag Schematic -->
+                <g stroke="#C5A880" stroke-width="2" fill="none" opacity="0.8">
+                  <!-- Strap -->
+                  <path d="M 80,100 C 80,20 320,20 320,100" stroke-dasharray="4" />
+                  <!-- Main flap -->
+                  <path d="M 80,120 L 320,120 L 320,220 C 320,240 300,260 280,260 L 120,260 C 100,260 80,240 80,220 Z" />
+                  <!-- Diagonal cuts -->
+                  <path d="M 80,150 L 170,120 M 170,120 L 220,190 M 220,190 L 120,260 M 220,190 L 320,160 M 200,260 L 220,190" stroke-width="1" stroke-dasharray="2" opacity="0.6"/>
+                  <!-- Lock -->
+                  <rect x="185" y="210" width="30" height="25" rx="3" />
+                  <circle cx="200" cy="222" r="4" />
+                </g>
+
+                <!-- Interactive Hotspots -->
+                <g class="hotspot" data-hotspot="leather" transform="translate(140, 160)">
+                  <circle class="hotspot-pulse" r="12" />
+                  <circle class="hotspot-core" r="6" />
+                </g>
+
+                <g class="hotspot" data-hotspot="seams" transform="translate(220, 190)">
+                  <circle class="hotspot-pulse" r="12" />
+                  <circle class="hotspot-core" r="6" />
+                </g>
+
+                <g class="hotspot" data-hotspot="hemp" transform="translate(100, 240)">
+                  <circle class="hotspot-pulse" r="12" />
+                  <circle class="hotspot-core" r="6" />
+                </g>
+
+                <g class="hotspot" data-hotspot="brass" transform="translate(200, 222)">
+                  <circle class="hotspot-pulse" r="12" />
+                  <circle class="hotspot-core" r="6" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hotspot Details Inspector -->
+          <div class="glass-card p-6 flex flex-col justify-between">
+            <div id="hotspot-display" class="space-y-6">
+              <h3 class="card-subtitle font-mono">SPEC AUDIT</h3>
+              <div class="pulse-indicator-info mt-6 text-center">
+                <i data-lucide="pointer" class="w-8 h-8 text-gold mx-auto mb-4 animate-bounce"></i>
+                <p class="font-serif text-lg">Select a schematic hotspot</p>
+                <p class="text-xs text-muted font-mono mt-2">TAP PULSING GOLD NODES TO INSPECT MATERIALS</p>
+              </div>
+            </div>
+            <div class="blueprint-summary border-t border-border pt-4 mt-6 font-mono text-xxs text-muted">
+              MODEL: EK-MOSAIC-SATCHEL-V1 • 100% RECLAIMED LEATHER SUBSTRATE
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Navigation Bottom Bar -->
+    <nav class="mobile-nav">
+      <button class="mobile-nav-item active" data-tab="calculator">
+        <i data-lucide="calculator"></i>
+        <span>Calculator</span>
+      </button>
+      <button class="mobile-nav-item" data-tab="map">
+        <i data-lucide="map"></i>
+        <span>Map</span>
+      </button>
+      <button class="mobile-nav-item" data-tab="wallet">
+        <i data-lucide="wallet"></i>
+        <span>Wallet</span>
+      </button>
+      <button class="mobile-nav-item" data-tab="blueprint">
+        <i data-lucide="layers"></i>
+        <span>Blueprint</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Audio elements for interactions -->
+  <audio id="snd-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+  <audio id="snd-success" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+
+  <!-- Script Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
