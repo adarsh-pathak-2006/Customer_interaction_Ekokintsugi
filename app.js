@@ -455,111 +455,143 @@ document.addEventListener('DOMContentLoaded', () => {
     const h = canvas ? canvas.height : window.innerHeight;
 
     if (slideNum === 1) {
-      // Intro: Drifting sparkles
+      // Intro: Elegant glowing constellation
       state.slide2.scraps = [];
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 60; i++) {
         state.slide2.scraps.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: (Math.random() - 0.5) * 0.6,
-          radius: Math.random() * 2 + 1,
-          color: 'rgba(197, 168, 128, 0.2)'
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          radius: Math.random() * 1.5 + 0.5,
+          color: `rgba(197, 168, 128, ${Math.random() * 0.5 + 0.1})`,
+          pulseOffset: Math.random() * Math.PI * 2
         });
       }
     } 
     else if (slideNum === 2) {
-      // Step 1 (Rescue): Scattered scraps + a collection bin
+      // Step 1: Rescue (Holographic bin & organic offcuts)
       state.slide2.scraps = [];
       state.slide2.collectedCount = 0;
       
-      const binW = 140;
-      const binH = 70;
+      const binR = 60;
       state.slide2.bin = {
-        x: w / 2 - binW / 2,
-        y: h * 0.75 - binH / 2,
-        w: binW,
-        h: binH
+        x: w / 2,
+        y: h * 0.7,
+        r: binR,
+        pulse: 0
       };
 
-      const colors = ['#8b5a2b', '#cd853f', '#a0522d', '#556b2f', '#4a4a4a'];
-      for (let i = 0; i < 12; i++) {
+      const colors = ['#5e3a1f', '#8b5a2b', '#3e2723', '#2a4d3f', '#1c2e26'];
+      for (let i = 0; i < 15; i++) {
+        // Create organic polygon points
+        const points = [];
+        const numPts = 5 + Math.floor(Math.random() * 4);
+        for(let p=0; p<numPts; p++){
+          const a = (p / numPts) * Math.PI * 2;
+          const r = 10 + Math.random() * 10;
+          points.push({x: Math.cos(a)*r, y: Math.sin(a)*r});
+        }
+
         state.slide2.scraps.push({
-          x: w * 0.15 + Math.random() * w * 0.7,
-          y: h * 0.2 + Math.random() * h * 0.4,
-          radius: Math.random() * 12 + 12,
+          x: w * 0.1 + Math.random() * w * 0.8,
+          y: h * 0.1 + Math.random() * h * 0.4,
+          points: points,
           color: colors[Math.floor(Math.random() * colors.length)],
           collected: false,
           vx: 0,
-          vy: 0
+          vy: 0,
+          rotation: Math.random() * Math.PI,
+          rotSpeed: (Math.random() - 0.5) * 0.05,
+          trail: []
         });
       }
-      document.getElementById('clear-pct').textContent = '0';
     } 
     else if (slideNum === 3) {
-      // Step 2 (Trim): Irregular scraps to tap and slice
+      // Step 2: Trim (Morphing blobs to gold-rimmed hexagons)
       state.slide3.scraps = [];
       state.slide3.trimmedCount = 0;
       
-      const colors = ['#8b5a2b', '#cd853f', '#a0522d'];
+      const colors = ['#8b5a2b', '#5e3a1f', '#2a4d3f'];
       for (let i = 0; i < 6; i++) {
         const row = Math.floor(i / 3);
         const col = i % 3;
+        
+        // Base blob points
+        const blob = [];
+        const hex = [];
+        for(let p=0; p<6; p++){
+          const a = (p/6) * Math.PI * 2;
+          blob.push({x: Math.cos(a)*(25 + Math.random()*15), y: Math.sin(a)*(25 + Math.random()*15)});
+          hex.push({x: Math.cos(a)*30, y: Math.sin(a)*30});
+        }
+
         state.slide3.scraps.push({
           x: w * 0.25 + col * (w * 0.25),
           y: h * 0.35 + row * (h * 0.2),
-          radius: 25,
+          blobPts: blob,
+          hexPts: hex,
           trimmed: false,
+          morphProgress: 0,
           color: colors[Math.floor(Math.random() * colors.length)],
-          angle: Math.random() * Math.PI
+          angle: Math.random() * Math.PI,
+          particles: []
         });
       }
-      document.getElementById('trim-count').textContent = '0';
     } 
     else if (slideNum === 4) {
-      // Step 3 (Join): Drag/trace seams to connect shards
+      // Step 3: Join (Kintsugi glowing bloom)
       state.slide4.drawPath = [];
       state.slide4.joinProgress = 0;
       state.slide4.shards = [];
       
-      const centerX = w / 2;
+      const centerX = w > 768 ? w * 0.65 : w / 2;
       const centerY = h * 0.45;
       
-      // Setup coordinates for circular shards with seams
       for (let i = 0; i < 6; i++) {
         const angle = (i * Math.PI) / 3;
         state.slide4.shards.push({
           x: centerX + Math.cos(angle) * 75,
           y: centerY + Math.sin(angle) * 75,
           angle: angle,
-          color: '#cd853f'
+          color: '#5e3a1f'
         });
       }
-      document.getElementById('kintsugi-pct').textContent = '0';
     } 
     else if (slideNum === 5) {
-      // Step 4 (Stitch): Needle click points
+      // Step 4: Stitch (Glowing needles & elegant tracing)
       state.slide5.stitchCount = 0;
       state.slide5.showBag = false;
       state.slide5.bagScale = 0;
+      state.slide5.traceProgress = 0;
       
-      const centerX = w / 2;
+      const centerX = w > 768 ? w * 0.65 : w / 2;
       const centerY = h * 0.45;
       
       state.slide5.needles = [
-        { x: centerX - 80, y: centerY - 80, clicked: false, id: 1 },
-        { x: centerX + 80, y: centerY - 80, clicked: false, id: 2 },
-        { x: centerX + 80, y: centerY + 80, clicked: false, id: 3 },
-        { x: centerX - 80, y: centerY + 80, clicked: false, id: 4 }
+        { x: centerX - 80, y: centerY - 80, clicked: false, ring: 0 },
+        { x: centerX + 80, y: centerY - 80, clicked: false, ring: 0 },
+        { x: centerX + 80, y: centerY + 80, clicked: false, ring: 0 },
+        { x: centerX - 80, y: centerY + 80, clicked: false, ring: 0 }
       ];
       state.slide5.stitches = [];
-      document.getElementById('stitch-count').textContent = '0';
     } 
     else if (slideNum === 6) {
-      // Step 5 (Impact): Seed plant sprout
+      // Step 5: Impact (Glowing tree & particles)
       state.slide6.seedTapped = false;
       state.slide6.treeGrown = false;
       state.slide6.sproutProgress = 0;
+      state.slide6.particles = [];
+      for(let i=0; i<30; i++) {
+        state.slide6.particles.push({
+          x: (w > 768 ? w * 0.65 : w / 2) + (Math.random()-0.5)*80,
+          y: (h*0.55) - 30 - Math.random()*80,
+          vx: (Math.random()-0.5)*0.5,
+          vy: -Math.random()*1.5 - 0.5,
+          life: Math.random(),
+          active: false
+        });
+      }
     }
   };
 
@@ -591,57 +623,104 @@ document.addEventListener('DOMContentLoaded', () => {
         p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx = -p.vx;
         if (p.y < 0 || p.y > h) p.vy = -p.vy;
+        p.pulseOffset += 0.02;
 
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'var(--accent)';
         ctx.fillStyle = p.color;
+        
+        const r = p.radius + Math.sin(p.pulseOffset) * 0.5;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, r > 0 ? r : 0, 0, Math.PI * 2);
         ctx.fill();
+
+        // Connect nearby particles
+        state.slide2.scraps.forEach(p2 => {
+          const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (d < 60) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(197, 168, 128, ${0.15 * (1 - d/60)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        });
       });
+      ctx.shadowBlur = 0;
     }
 
     // SLIDE 2: Step 1 (Rescue bin and offcuts)
     if (state.activeSlide === 2) {
       const bin = state.slide2.bin;
-      const binCenterX = bin.x + bin.w / 2;
-      const binCenterY = bin.y + bin.h / 2;
+      bin.pulse += 0.05;
 
-      // Draw recycling bin container
-      ctx.strokeStyle = 'var(--accent)';
+      // Draw holographic circular bin
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = 'var(--accent)';
+      ctx.strokeStyle = `rgba(197, 168, 128, ${0.6 + Math.sin(bin.pulse)*0.2})`;
       ctx.lineWidth = 2;
-      ctx.strokeRect(bin.x, bin.y, bin.w, bin.h);
+      ctx.beginPath();
+      ctx.arc(bin.x, bin.y, bin.r, 0, Math.PI * 2);
+      ctx.stroke();
       
-      // Draw bin badge text
-      ctx.fillStyle = 'rgba(197, 168, 128, 0.15)';
-      ctx.fillRect(bin.x, bin.y, bin.w, bin.h);
-      ctx.fillStyle = 'var(--accent)';
-      ctx.font = '9px Space Mono';
-      ctx.textAlign = 'center';
-      ctx.fillText('CIRCULAR BIN', bin.x + bin.w / 2, bin.y + bin.h / 2 + 3);
+      const grad = ctx.createRadialGradient(bin.x, bin.y, 0, bin.x, bin.y, bin.r);
+      grad.addColorStop(0, 'rgba(197, 168, 128, 0.2)');
+      grad.addColorStop(1, 'rgba(197, 168, 128, 0.0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
 
-      // Draw and automatically attract offcuts
+      ctx.fillStyle = 'var(--accent)';
+      ctx.font = '10px Space Mono';
+      ctx.textAlign = 'center';
+      ctx.fillText('CIRCULAR PORTAL', bin.x, bin.y + 4);
+      ctx.shadowBlur = 0;
+
+      // Draw and attract organic offcuts
       state.slide2.scraps.forEach(s => {
         if (!s.collected) {
-          // Automatic attraction force towards the bin
-          const dx = binCenterX - s.x;
-          const dy = binCenterY - s.y;
+          const dx = bin.x - s.x;
+          const dy = bin.y - s.y;
           const dist = Math.hypot(dx, dy);
           
-          if (dist > 10) {
-            s.x += (dx / dist) * 2.0; // drift speed
-            s.y += (dy / dist) * 2.0;
+          if (dist > 20) {
+            s.vx += (dx / dist) * 0.15;
+            s.vy += (dy / dist) * 0.15;
+            // dampening
+            s.vx *= 0.95;
+            s.vy *= 0.95;
+            
+            s.x += s.vx;
+            s.y += s.vy;
+            s.rotation += s.rotSpeed;
+
+            s.trail.push({x: s.x, y: s.y});
+            if (s.trail.length > 5) s.trail.shift();
           } else {
             s.collected = true;
-            s.x = binCenterX;
-            s.y = binCenterY;
             state.slide2.collectedCount++;
             playClickSnd();
           }
 
+          if (s.trail.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(s.trail[0].x, s.trail[0].y);
+            for(let i=1; i<s.trail.length; i++) ctx.lineTo(s.trail[i].x, s.trail[i].y);
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rotation);
           ctx.fillStyle = s.color;
           ctx.beginPath();
-          // Draw jagged offcut shapes
-          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.moveTo(s.points[0].x, s.points[0].y);
+          for(let p=1; p<s.points.length; p++) ctx.lineTo(s.points[p].x, s.points[p].y);
+          ctx.closePath();
           ctx.fill();
+          ctx.restore();
         }
       });
     }
@@ -655,57 +734,82 @@ document.addEventListener('DOMContentLoaded', () => {
           s.trimmed = true;
           state.slide3.trimmedCount++;
           playClickSnd();
+          
+          // emit spark particles
+          for(let i=0; i<8; i++){
+            s.particles.push({
+              x: s.x, y: s.y,
+              vx: (Math.random()-0.5)*4,
+              vy: (Math.random()-0.5)*4,
+              life: 1.0
+            });
+          }
+        }
+        
+        if (s.trimmed && s.morphProgress < 1.0) {
+          s.morphProgress += 0.1;
         }
       });
 
       state.slide3.scraps.forEach(s => {
         ctx.fillStyle = s.color;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-        ctx.lineWidth = 1;
-        
         ctx.beginPath();
+        
         if (!s.trimmed) {
-          // Draw rough, wavy, irregular shape
-          for (let i = 0; i < 8; i++) {
-            const angle = s.angle + (i * Math.PI) / 4;
-            const dist = s.radius + (Math.sin(angle * 3) * 6);
-            const px = s.x + Math.cos(angle) * dist;
-            const py = s.y + Math.sin(angle) * dist;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+          ctx.lineWidth = 1;
+          const a = s.angle;
+          for (let i = 0; i < 6; i++) {
+            const bx = Math.cos(a)*s.blobPts[i].x - Math.sin(a)*s.blobPts[i].y;
+            const by = Math.sin(a)*s.blobPts[i].x + Math.cos(a)*s.blobPts[i].y;
+            if (i === 0) ctx.moveTo(s.x + bx, s.y + by);
+            else ctx.lineTo(s.x + bx, s.y + by);
           }
         } else {
-          // Draw precise, flat hexagonal geometric shape (Trimmed tile)
+          // interpolate between blob and hex
+          ctx.strokeStyle = `rgba(197, 168, 128, ${0.2 + s.morphProgress*0.8})`;
+          ctx.lineWidth = 1 + s.morphProgress;
+          ctx.shadowBlur = 10 * s.morphProgress;
+          ctx.shadowColor = 'var(--accent)';
+          
+          const a = s.angle;
           for (let i = 0; i < 6; i++) {
-            const angle = (i * Math.PI) / 3;
-            const px = s.x + Math.cos(angle) * s.radius;
-            const py = s.y + Math.sin(angle) * s.radius;
+            const bx = Math.cos(a)*s.blobPts[i].x - Math.sin(a)*s.blobPts[i].y;
+            const by = Math.sin(a)*s.blobPts[i].x + Math.cos(a)*s.blobPts[i].y;
+            const hx = Math.cos(a)*s.hexPts[i].x - Math.sin(a)*s.hexPts[i].y;
+            const hy = Math.sin(a)*s.hexPts[i].x + Math.cos(a)*s.hexPts[i].y;
+            
+            const px = s.x + bx + (hx - bx) * s.morphProgress;
+            const py = s.y + by + (hy - by) * s.morphProgress;
+            
             if (i === 0) ctx.moveTo(px, py);
             else ctx.lineTo(px, py);
           }
-          ctx.strokeStyle = 'var(--accent)';
-          ctx.lineWidth = 1.5;
         }
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
+        ctx.shadowBlur = 0;
 
-        // If trimmed, draw small gold center point
-        if (s.trimmed) {
-          ctx.fillStyle = 'var(--accent)';
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
-          ctx.fill();
+        // particles
+        for(let i=s.particles.length-1; i>=0; i--){
+          let p = s.particles[i];
+          p.x += p.vx; p.y += p.vy;
+          p.life -= 0.05;
+          if(p.life <= 0) s.particles.splice(i,1);
+          else {
+            ctx.fillStyle = `rgba(197, 168, 128, ${p.life})`;
+            ctx.fillRect(p.x, p.y, 2, 2);
+          }
         }
       });
     }
 
     // SLIDE 4: Step 3 (Gold Resin Fusion)
     if (state.activeSlide === 4) {
-      const centerX = w / 2;
+      const centerX = w > 768 ? w * 0.65 : w / 2;
       const centerY = h * 0.45;
       
-      // Auto-draw kintsugi paths over time
       const slide4Time = (state.briefingProgress - 15) / state.slideInterval;
       if (slide4Time > 0) {
         const angle = slide4Time * Math.PI * 3.5;
@@ -721,18 +825,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      const gap = 20 * (1 - state.slide4.joinProgress); // gaps shrink as they trace
+      const gap = 20 * (1 - state.slide4.joinProgress);
 
-      // Render the 6 mosaic leather pieces fitting together
       state.slide4.shards.forEach((shard, idx) => {
         const offsetAngle = shard.angle;
-        // Shift shards outwards based on gap width
         const sx = centerX + Math.cos(offsetAngle) * (45 + gap);
         const sy = centerY + Math.sin(offsetAngle) * (45 + gap);
 
-        ctx.fillStyle = '#8b5a2b';
+        const grad = ctx.createRadialGradient(sx, sy, 10, sx, sy, 60);
+        grad.addColorStop(0, '#5e3a1f');
+        grad.addColorStop(1, '#2f1a0b');
+        ctx.fillStyle = grad;
+        
         ctx.beginPath();
-        // Draw trapezoid wedge for mosaic circle slice
         for (let i = 0; i < 4; i++) {
           const a = offsetAngle - Math.PI/6 + (i * Math.PI)/18;
           const r = (i === 0 || i === 3) ? 25 : 60;
@@ -744,19 +849,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = `rgba(197, 168, 128, ${0.1 + state.slide4.joinProgress*0.4})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       });
 
-      // Draw painted gold path (Kintsugi joints)
       if (state.slide4.drawPath.length > 1) {
-        ctx.strokeStyle = 'rgba(197, 168, 128, 0.95)';
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#e6c888';
+        ctx.lineWidth = 4 + Math.sin(Date.now()/150)*2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.shadowColor = 'var(--accent)';
-        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#d4af37';
+        ctx.shadowBlur = 15;
         
         ctx.beginPath();
         ctx.moveTo(state.slide4.drawPath[0].x, state.slide4.drawPath[0].y);
@@ -765,16 +869,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         ctx.stroke();
         
-        ctx.shadowBlur = 0; // Reset
+        ctx.shadowBlur = 0;
       }
     }
 
     // SLIDE 5: Step 4 (Stitching & crafting bag)
     if (state.activeSlide === 5) {
-      const centerX = w / 2;
+      const centerX = w > 768 ? w * 0.65 : w / 2;
       const centerY = h * 0.45;
 
-      // Auto-stitch needle points over time
       const slide5Time = (state.briefingProgress - 20) / state.slideInterval;
       if (slide5Time > 0) {
         state.slide5.needles.forEach((n, idx) => {
@@ -788,29 +891,37 @@ document.addEventListener('DOMContentLoaded', () => {
               state.slide5.showBag = true;
             }
           }
+          if (n.clicked && n.ring < 30) n.ring += 1.5;
         });
 
         if (state.slide5.showBag && state.slide5.bagScale < 1.0) {
           state.slide5.bagScale += 0.05;
         }
+        if (state.slide5.showBag && state.slide5.traceProgress < 1.0) {
+          state.slide5.traceProgress += 0.02;
+        }
       }
 
       if (!state.slide5.showBag) {
-        // Draw the flat circular mosaic sheet to stitch
-        ctx.fillStyle = '#a0522d';
+        const grad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, 80);
+        grad.addColorStop(0, '#8b5a2b');
+        grad.addColorStop(1, '#3e2723');
+        ctx.fillStyle = grad;
+        
         ctx.beginPath();
         ctx.arc(centerX, centerY, 80, 0, Math.PI * 2);
         ctx.fill();
         
-        ctx.strokeStyle = 'rgba(197, 168, 128, 0.2)';
+        ctx.strokeStyle = 'rgba(197, 168, 128, 0.3)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Draw already sewn threads
         if (state.slide5.stitches.length > 0) {
-          ctx.strokeStyle = '#faf9f6';
+          ctx.strokeStyle = '#e6c888';
           ctx.lineWidth = 2.5;
-          ctx.setLineDash([4, 4]); // hemp thread texture
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = 'var(--accent)';
+          ctx.setLineDash([4, 4]);
           ctx.beginPath();
           ctx.moveTo(state.slide5.stitches[0].x, state.slide5.stitches[0].y);
           for (let i = 1; i < state.slide5.stitches.length; i++) {
@@ -818,70 +929,82 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           ctx.stroke();
           ctx.setLineDash([]);
+          ctx.shadowBlur = 0;
         }
 
-        // Draw pulsing needle points
         state.slide5.needles.forEach(n => {
           if (!n.clicked) {
             ctx.fillStyle = 'var(--accent)';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = 'var(--accent)';
             ctx.beginPath();
             ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
             ctx.fill();
+            ctx.shadowBlur = 0;
 
-            // Pulse ring
-            ctx.strokeStyle = 'rgba(197, 168, 128, 0.4)';
+            ctx.strokeStyle = 'rgba(197, 168, 128, 0.6)';
             ctx.lineWidth = 1.5;
             const sc = 1.0 + Math.sin(Date.now() / 150) * 0.3;
             ctx.beginPath();
             ctx.arc(n.x, n.y, 14 * sc, 0, Math.PI * 2);
             ctx.stroke();
+          } else if (n.ring < 30) {
+            ctx.strokeStyle = `rgba(197, 168, 128, ${1.0 - n.ring/30})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.ring, 0, Math.PI * 2);
+            ctx.stroke();
           }
         });
       } 
       else {
-        // Draw finished EkoKintsugi Bag outline
         const sc = state.slide5.bagScale;
+        const trace = state.slide5.traceProgress;
         ctx.save();
         ctx.translate(centerX, centerY);
         ctx.scale(sc, sc);
 
         ctx.strokeStyle = 'var(--accent)';
-        ctx.lineWidth = 2.5;
-        ctx.fillStyle = 'rgba(27, 67, 50, 0.3)';
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = 'var(--accent)';
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
         
-        ctx.beginPath();
-        // Bag Strap
-        ctx.arc(0, -20, 50, Math.PI, 0);
-        ctx.stroke();
+        // bag path
+        const path = new Path2D();
+        path.arc(0, -20, 50, Math.PI, 0);
+        path.moveTo(-60, -10);
+        path.lineTo(60, -10);
+        path.lineTo(60, 50);
+        path.quadraticCurveTo(60, 70, 40, 70);
+        path.lineTo(-40, 70);
+        path.quadraticCurveTo(-60, 70, -60, 50);
+        path.closePath();
 
-        // Bag Body Flap
-        ctx.beginPath();
-        ctx.moveTo(-60, -10);
-        ctx.lineTo(60, -10);
-        ctx.lineTo(60, 50);
-        ctx.quadraticCurveTo(60, 70, 40, 70);
-        ctx.lineTo(-40, 70);
-        ctx.quadraticCurveTo(-60, 70, -60, 50);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = 'rgba(12, 29, 19, 0.8)';
+        ctx.fill(path);
 
-        // Gold Seams lines inside bag body (kintsugi design)
-        ctx.strokeStyle = 'rgba(197, 168, 128, 0.6)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-60, 20);
-        ctx.lineTo(-20, 10);
-        ctx.lineTo(10, 45);
-        ctx.lineTo(60, 30);
-        ctx.stroke();
-
-        // Lock
-        ctx.fillStyle = 'var(--accent)';
-        ctx.fillRect(-10, 25, 20, 16);
-        ctx.beginPath();
-        ctx.arc(0, 33, 3, 0, Math.PI * 2);
-        ctx.fill();
+        // draw partial stroke for trace effect
+        ctx.setLineDash([800]);
+        ctx.lineDashOffset = 800 * (1 - trace);
+        ctx.stroke(path);
+        ctx.setLineDash([]);
+        
+        if (trace > 0.8) {
+          ctx.strokeStyle = 'rgba(197, 168, 128, 0.7)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-60, 20);
+          ctx.lineTo(-20, 10);
+          ctx.lineTo(10, 45);
+          ctx.lineTo(60, 30);
+          ctx.stroke();
+          
+          ctx.fillStyle = 'var(--accent)';
+          ctx.shadowBlur = 8;
+          ctx.fillRect(-10, 25, 20, 16);
+        }
 
         ctx.restore();
       }
@@ -889,10 +1012,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // SLIDE 6: Step 5 (Agra Forestry Sprout Seed)
     if (state.activeSlide === 6) {
-      const centerX = w / 2;
+      const centerX = w > 768 ? w * 0.65 : w / 2;
       const centerY = h * 0.55;
 
-      // Auto-sprout seed over time
       const slide6Time = (state.briefingProgress - 25) / state.slideInterval;
       if (slide6Time > 0.2 && !state.slide6.seedTapped) {
         state.slide6.seedTapped = true;
@@ -913,7 +1035,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (state.slide6.seedTapped && !state.slide6.treeGrown) {
-        state.slide6.sproutProgress += 0.02;
+        state.slide6.sproutProgress += 0.015;
         if (state.slide6.sproutProgress >= 1.0) {
           state.slide6.sproutProgress = 1.0;
           state.slide6.treeGrown = true;
@@ -922,35 +1044,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (!state.slide6.seedTapped) {
-        ctx.fillStyle = '#d8f3dc';
+        ctx.fillStyle = '#55d594';
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = '#55d594';
         ctx.beginPath();
         ctx.arc(centerX, centerY, 8, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(216, 243, 220, 0.3)';
+        ctx.strokeStyle = 'rgba(85, 213, 148, 0.4)';
         ctx.lineWidth = 2;
         const scale = 1.0 + Math.sin(Date.now() / 200) * 0.2;
         ctx.beginPath();
         ctx.arc(centerX, centerY, 24 * scale, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.shadowBlur = 0;
       } 
       else {
-        const progress = state.slide6.sproutProgress;
-        ctx.strokeStyle = '#b09168'; // trunk
-        ctx.lineWidth = 4 * progress;
+        const p = state.slide6.sproutProgress;
+        
+        ctx.strokeStyle = '#c5a880';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#c5a880';
+        ctx.lineWidth = 4 * p;
+        ctx.lineCap = 'round';
         
         ctx.beginPath();
         ctx.moveTo(centerX, centerY + 30);
-        ctx.lineTo(centerX, centerY + 30 - 50 * progress);
+        ctx.quadraticCurveTo(centerX - 10*p, centerY + 10 - 20*p, centerX, centerY + 30 - 60 * p);
         ctx.stroke();
+        ctx.shadowBlur = 0;
 
-        if (state.slide6.treeGrown) {
-          ctx.fillStyle = 'rgba(42, 157, 143, 0.8)';
+        if (p > 0.5) {
+          const lp = (p - 0.5) * 2; // leaf progress 0 to 1
+          ctx.fillStyle = 'rgba(85, 213, 148, 0.9)';
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = 'rgba(85, 213, 148, 0.8)';
           ctx.beginPath();
-          ctx.arc(centerX, centerY - 25, 20, 0, Math.PI * 2);
-          ctx.arc(centerX - 15, centerY - 35, 15, 0, Math.PI * 2);
-          ctx.arc(centerX + 15, centerY - 35, 15, 0, Math.PI * 2);
+          ctx.arc(centerX, centerY - 25*lp, 20*lp, 0, Math.PI * 2);
+          ctx.arc(centerX - 15*lp, centerY - 15*lp, 15*lp, 0, Math.PI * 2);
+          ctx.arc(centerX + 15*lp, centerY - 15*lp, 15*lp, 0, Math.PI * 2);
           ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+        
+        if (state.slide6.treeGrown) {
+          state.slide6.particles.forEach(pt => {
+            if(!pt.active && Math.random() < 0.05) pt.active = true;
+            if(pt.active) {
+              pt.y += pt.vy;
+              pt.x += pt.vx;
+              pt.life -= 0.01;
+              if (pt.life <= 0) {
+                pt.y = centerY - 30;
+                pt.x = centerX + (Math.random()-0.5)*40;
+                pt.life = 1.0;
+              }
+              ctx.fillStyle = `rgba(85, 213, 148, ${pt.life})`;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
         }
       }
     }
