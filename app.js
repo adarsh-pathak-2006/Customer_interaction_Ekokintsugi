@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // State Management
   const state = {
+    userRole: null, // 'hero' or 'partner'
     // Briefing Timer
     briefingDuration: 30, // seconds
     briefingProgress: 0, 
@@ -284,13 +285,107 @@ document.addEventListener('DOMContentLoaded', () => {
     theater.style.opacity = 0;
     setTimeout(() => {
       theater.classList.add('hidden');
-      appContainer.classList.remove('hidden');
-      appContainer.style.opacity = 1;
-      
-      calculateImpact();
-      initMapGrid();
-      drawMap();
+      const roleSelection = document.getElementById('role-selection');
+      if (roleSelection) {
+        roleSelection.classList.remove('hidden');
+        roleSelection.style.opacity = 1;
+      }
     }, 600);
+  };
+
+  // Role Selection Logic
+  const roleHeroBtn = document.getElementById('role-hero-btn');
+  const rolePartnerBtn = document.getElementById('role-partner-btn');
+
+  const selectRole = (role) => {
+    playClickSnd();
+    state.userRole = role;
+    
+    const roleSelection = document.getElementById('role-selection');
+    if (roleSelection) {
+      roleSelection.style.opacity = 0;
+      setTimeout(() => {
+        roleSelection.classList.add('hidden');
+        applyRoleUI(role);
+        
+        appContainer.classList.remove('hidden');
+        appContainer.style.opacity = 1;
+        
+        calculateImpact();
+        initMapGrid();
+        drawMap();
+      }, 500);
+    }
+  };
+
+  if (roleHeroBtn) roleHeroBtn.addEventListener('click', () => selectRole('hero'));
+  if (rolePartnerBtn) rolePartnerBtn.addEventListener('click', () => selectRole('partner'));
+
+  const applyRoleUI = (role) => {
+    // Sliders
+    const sBags = document.getElementById('slider-bags');
+    const sShoes = document.getElementById('slider-shoes');
+    const sJackets = document.getElementById('slider-jackets');
+    const sWallets = document.getElementById('slider-wallets');
+
+    if (role === 'hero') {
+      document.getElementById('mobile-header-role').textContent = 'EVERYDAY HERO';
+      document.getElementById('sidebar-hub-title').textContent = 'HERO HUB';
+      document.getElementById('user-card-name').textContent = 'Everyday Hero';
+      document.getElementById('user-card-role').textContent = 'CITIZEN #HERO';
+      
+      document.getElementById('calc-panel-title').textContent = 'Hero Impact Simulator';
+      document.getElementById('calc-panel-desc').textContent = 'See the direct environmental impact of the recycled products you rescue.';
+      
+      document.getElementById('card-citizen-lbl').textContent = 'EVERYDAY HERO';
+      document.getElementById('card-citizen-name').textContent = 'PROUD SUPPORTER';
+
+      const rewardsHeader = document.getElementById('rewards-header');
+      if (rewardsHeader) rewardsHeader.textContent = 'REDEEM STORE DISCOUNTS';
+
+      document.getElementById('reward1-title').textContent = '10% Store Discount';
+      document.getElementById('reward1-desc').textContent = 'Claim a 10% promo coupon code';
+      document.getElementById('reward1-btn').textContent = 'REDEEM (0.020 CC)';
+
+      document.getElementById('reward2-title').textContent = 'Agra Reserve Tree Tag';
+      document.getElementById('reward2-desc').textContent = 'Add a customized name tag';
+      document.getElementById('reward2-btn').textContent = 'REDEEM (0.050 CC)';
+
+      // Set slider max for Hero
+      if(sBags) { sBags.max = 10; sBags.step = 1; }
+      if(sShoes) { sShoes.max = 10; sShoes.step = 1; }
+      if(sJackets) { sJackets.max = 5; sJackets.step = 1; }
+      if(sWallets) { sWallets.max = 15; sWallets.step = 1; }
+
+    } else if (role === 'partner') {
+      document.getElementById('mobile-header-role').textContent = 'CORPORATE #PARTNER';
+      document.getElementById('sidebar-hub-title').textContent = 'PARTNER PORTAL';
+      document.getElementById('user-card-name').textContent = 'Wholesale Partner';
+      document.getElementById('user-card-role').textContent = 'B2B ACCOUNT';
+      
+      document.getElementById('calc-panel-title').textContent = 'ESG & Bulk Order Audit';
+      document.getElementById('calc-panel-desc').textContent = 'Calculate large-scale carbon avoidance and corporate sustainability metrics for bulk orders.';
+
+      document.getElementById('card-citizen-lbl').textContent = 'CORPORATE ID';
+      document.getElementById('card-citizen-name').textContent = 'WHOLESALE PARTNER';
+
+      const rewardsHeader = document.getElementById('rewards-header');
+      if (rewardsHeader) rewardsHeader.textContent = 'REDEEM PARTNER BENEFITS';
+
+      document.getElementById('reward1-title').textContent = 'Tier 2 Bulk Pricing';
+      document.getElementById('reward1-desc').textContent = 'Unlock next tier wholesale discount';
+      document.getElementById('reward1-btn').textContent = 'REDEEM (5.000 CC)';
+
+      document.getElementById('reward2-title').textContent = 'B2B ESG Certificate';
+      document.getElementById('reward2-desc').textContent = 'Official carbon reduction credential';
+      document.getElementById('reward2-btn').textContent = 'REDEEM (10.000 CC)';
+
+      // Set slider max for Partner
+      if(sBags) { sBags.max = 500; sBags.step = 10; }
+      if(sShoes) { sShoes.max = 500; sShoes.step = 10; }
+      if(sJackets) { sJackets.max = 200; sJackets.step = 5; }
+      if(sWallets) { sWallets.max = 1000; sWallets.step = 20; }
+    }
   };
 
   if (skipBtn) skipBtn.addEventListener('click', () => { 

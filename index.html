@@ -142,6 +142,30 @@
     </div>
   </div>
 
+  <!-- ROLE SELECTION SCREEN -->
+  <div id="role-selection" class="role-selection-overlay hidden">
+    <div class="role-selection-content">
+      <h2 class="font-serif slide-title text-center mb-6">Choose Your Path</h2>
+      <p class="font-mono text-muted text-center mb-8">How do you wish to interact with the circular economy?</p>
+      
+      <div class="role-cards-container">
+        <!-- Everyday Hero -->
+        <button id="role-hero-btn" class="role-card glass-card">
+          <div class="role-icon"><i data-lucide="user"></i></div>
+          <h3 class="font-serif">Everyday Hero</h3>
+          <p class="font-mono text-xs text-muted mt-2">I buy recycled products for personal use.</p>
+        </button>
+
+        <!-- Wholesale Partner -->
+        <button id="role-partner-btn" class="role-card glass-card">
+          <div class="role-icon text-gold"><i data-lucide="building"></i></div>
+          <h3 class="font-serif">Wholesale Partner</h3>
+          <p class="font-mono text-xs text-muted mt-2">I bulk order for retail distribution.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MAIN APP CONTAINER -->
   <div id="app-container" class="app-layout hidden">
     
@@ -155,7 +179,7 @@
         </svg>
         <span class="font-serif gold-text">EkoKintsugi</span>
       </div>
-      <span class="font-mono text-xs text-accent">CITIZEN #GUEST</span>
+      <span id="mobile-header-role" class="font-mono text-xs text-accent">CITIZEN #GUEST</span>
     </header>
 
     <!-- Desktop Sidebar Navigation -->
@@ -169,7 +193,7 @@
           </svg>
           <div class="brand-text">
             <h1 class="font-serif">EkoKintsugi</h1>
-            <p class="font-mono">CITIZEN HUB</p>
+            <p id="sidebar-hub-title" class="font-mono">CITIZEN HUB</p>
           </div>
         </div>
       </div>
@@ -200,8 +224,8 @@
         <div class="user-card">
           <div class="avatar">AV</div>
           <div class="user-info">
-            <h4 class="font-serif">Artisan Voyager</h4>
-            <p class="font-mono">CITIZEN #GUEST</p>
+            <h4 id="user-card-name" class="font-serif">Artisan Voyager</h4>
+            <p id="user-card-role" class="font-mono">CITIZEN #GUEST</p>
           </div>
         </div>
       </div>
@@ -214,8 +238,8 @@
       <section id="tab-calculator" class="tab-panel active">
         <div class="panel-header">
           <span class="panel-badge font-mono">SANDBOX SYSTEM</span>
-          <h2 class="panel-title font-serif">Environmental Sandbox</h2>
-          <p class="panel-desc text-muted">Adjust selection quantities to audit carbon offsets, waste diversion, and sponsored reforest coordinates.</p>
+          <h2 id="calc-panel-title" class="panel-title font-serif">Environmental Sandbox</h2>
+          <p id="calc-panel-desc" class="panel-desc text-muted">Adjust selection quantities to audit carbon offsets, waste diversion, and sponsored reforest coordinates.</p>
         </div>
 
         <div class="calculator-grid">
@@ -226,7 +250,7 @@
             <!-- Item 1: Bags -->
             <div class="input-slider-group">
               <div class="slider-details">
-                <span class="slider-name font-serif"><i data-lucide="shopping-bag" class="text-gold"></i> Leather Bags</span>
+                <span class="slider-name font-sans font-semibold"><i data-lucide="shopping-bag" class="text-gold"></i> Leather Bags</span>
                 <span id="val-bags" class="slider-val font-mono">1</span>
               </div>
               <input type="range" id="slider-bags" min="0" max="10" value="1" class="slider">
@@ -236,7 +260,7 @@
             <!-- Item 2: Footwear -->
             <div class="input-slider-group">
               <div class="slider-details">
-                <span class="slider-name font-serif">👟 Patchwork Shoes</span>
+                <span class="slider-name font-sans font-semibold">👟 Patchwork Shoes</span>
                 <span id="val-shoes" class="slider-val font-mono">0</span>
               </div>
               <input type="range" id="slider-shoes" min="0" max="10" value="0" class="slider">
@@ -246,7 +270,7 @@
             <!-- Item 3: Jackets -->
             <div class="input-slider-group">
               <div class="slider-details">
-                <span class="slider-name font-serif">🧥 Mosaic Jackets</span>
+                <span class="slider-name font-sans font-semibold">🧥 Mosaic Jackets</span>
                 <span id="val-jackets" class="slider-val font-mono">0</span>
               </div>
               <input type="range" id="slider-jackets" min="0" max="5" value="0" class="slider">
@@ -256,7 +280,7 @@
             <!-- Item 4: Wallets & Belts -->
             <div class="input-slider-group">
               <div class="slider-details">
-                <span class="slider-name font-serif">💼 Fine Accessories</span>
+                <span class="slider-name font-sans font-semibold">💼 Fine Accessories</span>
                 <span id="val-wallets" class="slider-val font-mono">0</span>
               </div>
               <input type="range" id="slider-wallets" min="0" max="15" value="0" class="slider">
@@ -271,28 +295,28 @@
                 <!-- CO2 Saved -->
                 <div class="metric-card">
                   <div class="metric-icon"><i data-lucide="trending-down"></i></div>
-                  <div class="metric-value font-serif"><span id="metric-co2">0.0</span> <span class="unit">KG</span></div>
+                  <div class="metric-value font-mono" id="metric-co2">0.0 <span class="unit">KG</span></div>
                   <div class="metric-label font-mono">CO₂ PREVENTED</div>
                 </div>
 
                 <!-- Waste Diverted -->
                 <div class="metric-card">
                   <div class="metric-icon"><i data-lucide="recycle"></i></div>
-                  <div class="metric-value font-serif"><span id="metric-waste">0.0</span> <span class="unit">KG</span></div>
+                  <div class="metric-value font-mono" id="metric-waste">0.0 <span class="unit">KG</span></div>
                   <div class="metric-label font-mono">WASTE DIVERTER</div>
                 </div>
 
                 <!-- Trees Planted -->
                 <div class="metric-card">
                   <div class="metric-icon text-green"><i data-lucide="tree-pine"></i></div>
-                  <div class="metric-value font-serif"><span id="metric-trees">0</span> <span class="unit">UNITS</span></div>
+                  <div class="metric-value font-mono" id="metric-trees">0 <span class="unit">UNITS</span></div>
                   <div class="metric-label font-mono">TREES FUNDED</div>
                 </div>
 
                 <!-- Carbon Credits -->
                 <div class="metric-card">
                   <div class="metric-icon text-gold"><i data-lucide="coins"></i></div>
-                  <div class="metric-value font-serif"><span id="metric-credits">0.000</span> <span class="unit">CC</span></div>
+                  <div class="metric-value font-mono" id="metric-credits">0.000 <span class="unit">CC</span></div>
                   <div class="metric-label font-mono">EARNED WALLET</div>
                 </div>
               </div>
@@ -387,12 +411,12 @@
                   <div class="card-logo font-serif">🌿 EkoKintsugi</div>
                   <div class="card-balance">
                     <span class="card-lbl font-mono">CARBON BALANCE</span>
-                    <h3 class="card-val font-serif"><span id="card-credits-display">0.000</span> <span class="cc-lbl">CC</span></h3>
+                    <h3 class="card-val font-mono"><span id="card-credits-display">0.000</span> <span class="cc-lbl font-mono text-sm ml-1">CC</span></h3>
                   </div>
                   <div class="card-footer font-mono">
                     <div>
-                      <span class="card-lbl">CITIZEN</span>
-                      <span class="card-info text-xs">ARTISAN VOYAGER</span>
+                      <span id="card-citizen-lbl" class="card-lbl">CITIZEN</span>
+                      <span id="card-citizen-name" class="card-info text-xs">ARTISAN VOYAGER</span>
                     </div>
                     <div>
                       <span class="card-lbl">LEDGER ID</span>
@@ -422,17 +446,17 @@
 
             <!-- Redemption Center -->
             <div class="glass-card p-6">
-              <h3 class="card-subtitle font-mono mb-4">REDEEM STORE DISCOUNTS</h3>
+              <h3 id="rewards-header" class="card-subtitle font-mono mb-4">REDEEM STORE DISCOUNTS</h3>
               <div class="redemptions-grid">
                 <div class="redeem-box">
-                  <h4 class="font-serif">10% Store Discount</h4>
-                  <p class="font-mono text-muted text-xxs mb-3">Claim a 10% promo coupon code</p>
-                  <button class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.020" data-reward="EKO10-MOCK">REDEEM (0.020 CC)</button>
+                  <h4 id="reward1-title" class="font-serif">10% Store Discount</h4>
+                  <p id="reward1-desc" class="font-mono text-muted text-xxs mb-3">Claim a 10% promo coupon code</p>
+                  <button id="reward1-btn" class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.020" data-reward="EKO10-MOCK">REDEEM (0.020 CC)</button>
                 </div>
                 <div class="redeem-box">
-                  <h4 class="font-serif">Agra Reserve Tree Tag</h4>
-                  <p class="font-mono text-muted text-xxs mb-3">Add a customized name tag</p>
-                  <button class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.050" data-reward="TREETAG-MOCK">REDEEM (0.050 CC)</button>
+                  <h4 id="reward2-title" class="font-serif">Agra Reserve Tree Tag</h4>
+                  <p id="reward2-desc" class="font-mono text-muted text-xxs mb-3">Add a customized name tag</p>
+                  <button id="reward2-btn" class="redeem-btn secondary-btn font-mono text-xs w-full" data-cost="0.050" data-reward="TREETAG-MOCK">REDEEM (0.050 CC)</button>
                 </div>
               </div>
             </div>
