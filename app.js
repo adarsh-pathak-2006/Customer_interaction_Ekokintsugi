@@ -229,6 +229,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetSlide = document.querySelector(`.story-slide[data-slide="${slideNum}"]`);
     if (targetSlide) targetSlide.classList.add('active');
     
+    const backgrounds = document.querySelectorAll('.bg-slide');
+    if (backgrounds.length > 0) {
+      backgrounds.forEach(bg => bg.classList.remove('active'));
+      const targetBg = document.getElementById(`bg-slide-${slideNum}`);
+      if (targetBg) targetBg.classList.add('active');
+    }
+    
     dots.forEach(dot => dot.classList.remove('active'));
     const targetDot = document.querySelector(`.dot[data-go="${slideNum}"]`);
     if (targetDot) targetDot.classList.add('active');
@@ -345,11 +352,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('reward1-title').textContent = '10% Store Discount';
       document.getElementById('reward1-desc').textContent = 'Claim a 10% promo coupon code';
-      document.getElementById('reward1-btn').textContent = 'REDEEM (0.020 CC)';
+      const r1Btn = document.getElementById('reward1-btn');
+      r1Btn.textContent = 'REDEEM (0.020 CC)';
+      r1Btn.setAttribute('data-cost', '0.020');
+      r1Btn.setAttribute('data-reward', 'EKO10-MOCK');
 
       document.getElementById('reward2-title').textContent = 'Agra Reserve Tree Tag';
       document.getElementById('reward2-desc').textContent = 'Add a customized name tag';
-      document.getElementById('reward2-btn').textContent = 'REDEEM (0.050 CC)';
+      
+      const r2Btn = document.getElementById('reward2-btn');
+      r2Btn.textContent = 'REDEEM (0.050 CC)';
+      r2Btn.setAttribute('data-cost', '0.050');
+      r2Btn.setAttribute('data-reward', 'TREETAG-MOCK');
 
       // Set slider max for Hero
       if(sBags) { sBags.max = 10; sBags.step = 1; }
@@ -374,11 +388,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('reward1-title').textContent = 'Tier 2 Bulk Pricing';
       document.getElementById('reward1-desc').textContent = 'Unlock next tier wholesale discount';
-      document.getElementById('reward1-btn').textContent = 'REDEEM (5.000 CC)';
+      const r1BtnPartner = document.getElementById('reward1-btn');
+      r1BtnPartner.textContent = 'REDEEM (5.000 CC)';
+      r1BtnPartner.setAttribute('data-cost', '5.000');
+      r1BtnPartner.setAttribute('data-reward', 'B2B-TIER2-MOCK');
 
       document.getElementById('reward2-title').textContent = 'B2B ESG Certificate';
       document.getElementById('reward2-desc').textContent = 'Official carbon reduction credential';
-      document.getElementById('reward2-btn').textContent = 'REDEEM (10.000 CC)';
+      
+      const r2BtnPartner = document.getElementById('reward2-btn');
+      r2BtnPartner.textContent = 'REDEEM (10.000 CC)';
+      r2BtnPartner.setAttribute('data-cost', '10.000');
+      r2BtnPartner.setAttribute('data-reward', 'ESG-CERT-MOCK');
 
       // Set slider max for Partner
       if(sBags) { sBags.max = 500; sBags.step = 10; }
@@ -600,7 +621,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Theater canvas is completely non-interactive during briefing
   };
 
-  // Canvas Anim Loops
+  // Ambient dust particles
+  const dustParticles = [];
+  for(let i=0; i<50; i++) {
+    dustParticles.push({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random()-0.5)*0.2,
+      vy: (Math.random()-0.5)*0.2,
+      size: Math.random() * 1.5
+    });
+  }
+
   const animate = () => {
     if (!ctx || !canvas) return;
     animId = requestAnimationFrame(animate);
@@ -608,418 +640,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const w = canvas.width;
     const h = canvas.height;
 
-    // Mood background color shifts
-    if (state.activeSlide === 2) {
-      ctx.fillStyle = '#111512'; // dark recycle waste look
-    } else {
-      ctx.fillStyle = '#0c1d13'; // premium emerald
-    }
-    ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h);
 
-    // SLIDE 1: Cover drift
-    if (state.activeSlide === 1) {
-      state.slide2.scraps.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx = -p.vx;
-        if (p.y < 0 || p.y > h) p.vy = -p.vy;
-        p.pulseOffset += 0.02;
-
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'var(--accent)';
-        ctx.fillStyle = p.color;
-        
-        const r = p.radius + Math.sin(p.pulseOffset) * 0.5;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r > 0 ? r : 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Connect nearby particles
-        state.slide2.scraps.forEach(p2 => {
-          const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (d < 60) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(197, 168, 128, ${0.15 * (1 - d/60)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        });
-      });
-      ctx.shadowBlur = 0;
-    }
-
-    // SLIDE 2: Step 1 (Rescue bin and offcuts)
-    if (state.activeSlide === 2) {
-      const bin = state.slide2.bin;
-      bin.pulse += 0.05;
-
-      // Draw holographic circular bin
-      ctx.shadowBlur = 15;
-      ctx.shadowColor = 'var(--accent)';
-      ctx.strokeStyle = `rgba(197, 168, 128, ${0.6 + Math.sin(bin.pulse)*0.2})`;
-      ctx.lineWidth = 2;
+    // Draw subtle dust particles over the realistic images
+    ctx.fillStyle = 'rgba(197, 168, 128, 0.4)';
+    dustParticles.forEach(p => {
+      p.x += p.vx / w;
+      p.y += p.vy / h;
+      if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+      if (p.y < 0) p.y = 1; if (p.y > 1) p.y = 0;
+      
       ctx.beginPath();
-      ctx.arc(bin.x, bin.y, bin.r, 0, Math.PI * 2);
-      ctx.stroke();
-      
-      const grad = ctx.createRadialGradient(bin.x, bin.y, 0, bin.x, bin.y, bin.r);
-      grad.addColorStop(0, 'rgba(197, 168, 128, 0.2)');
-      grad.addColorStop(1, 'rgba(197, 168, 128, 0.0)');
-      ctx.fillStyle = grad;
+      ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
       ctx.fill();
+    });
 
-      ctx.fillStyle = 'var(--accent)';
-      ctx.font = '10px Space Mono';
-      ctx.textAlign = 'center';
-      ctx.fillText('CIRCULAR PORTAL', bin.x, bin.y + 4);
-      ctx.shadowBlur = 0;
-
-      // Draw and attract organic offcuts
-      state.slide2.scraps.forEach(s => {
-        if (!s.collected) {
-          const dx = bin.x - s.x;
-          const dy = bin.y - s.y;
-          const dist = Math.hypot(dx, dy);
-          
-          if (dist > 20) {
-            s.vx += (dx / dist) * 0.15;
-            s.vy += (dy / dist) * 0.15;
-            // dampening
-            s.vx *= 0.95;
-            s.vy *= 0.95;
-            
-            s.x += s.vx;
-            s.y += s.vy;
-            s.rotation += s.rotSpeed;
-
-            s.trail.push({x: s.x, y: s.y});
-            if (s.trail.length > 5) s.trail.shift();
-          } else {
-            s.collected = true;
-            state.slide2.collectedCount++;
-            playClickSnd();
-          }
-
-          if (s.trail.length > 1) {
-            ctx.beginPath();
-            ctx.moveTo(s.trail[0].x, s.trail[0].y);
-            for(let i=1; i<s.trail.length; i++) ctx.lineTo(s.trail[i].x, s.trail[i].y);
-            ctx.strokeStyle = s.color;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-
-          ctx.save();
-          ctx.translate(s.x, s.y);
-          ctx.rotate(s.rotation);
-          ctx.fillStyle = s.color;
-          ctx.beginPath();
-          ctx.moveTo(s.points[0].x, s.points[0].y);
-          for(let p=1; p<s.points.length; p++) ctx.lineTo(s.points[p].x, s.points[p].y);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-      });
-    }
-
-    // SLIDE 3: Step 2 (Trimming raw scraps)
-    if (state.activeSlide === 3) {
-      // Auto-trim fragments over time
-      const slide3Time = (state.briefingProgress - 10) / state.slideInterval;
-      state.slide3.scraps.forEach((s, idx) => {
-        if (!s.trimmed && slide3Time > (idx + 1) / 7) {
-          s.trimmed = true;
-          state.slide3.trimmedCount++;
-          playClickSnd();
-          
-          // emit spark particles
-          for(let i=0; i<8; i++){
-            s.particles.push({
-              x: s.x, y: s.y,
-              vx: (Math.random()-0.5)*4,
-              vy: (Math.random()-0.5)*4,
-              life: 1.0
-            });
-          }
-        }
-        
-        if (s.trimmed && s.morphProgress < 1.0) {
-          s.morphProgress += 0.1;
-        }
-      });
-
-      state.slide3.scraps.forEach(s => {
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        
-        if (!s.trimmed) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 1;
-          const a = s.angle;
-          for (let i = 0; i < 6; i++) {
-            const bx = Math.cos(a)*s.blobPts[i].x - Math.sin(a)*s.blobPts[i].y;
-            const by = Math.sin(a)*s.blobPts[i].x + Math.cos(a)*s.blobPts[i].y;
-            if (i === 0) ctx.moveTo(s.x + bx, s.y + by);
-            else ctx.lineTo(s.x + bx, s.y + by);
-          }
-        } else {
-          // interpolate between blob and hex
-          ctx.strokeStyle = `rgba(197, 168, 128, ${0.2 + s.morphProgress*0.8})`;
-          ctx.lineWidth = 1 + s.morphProgress;
-          ctx.shadowBlur = 10 * s.morphProgress;
-          ctx.shadowColor = 'var(--accent)';
-          
-          const a = s.angle;
-          for (let i = 0; i < 6; i++) {
-            const bx = Math.cos(a)*s.blobPts[i].x - Math.sin(a)*s.blobPts[i].y;
-            const by = Math.sin(a)*s.blobPts[i].x + Math.cos(a)*s.blobPts[i].y;
-            const hx = Math.cos(a)*s.hexPts[i].x - Math.sin(a)*s.hexPts[i].y;
-            const hy = Math.sin(a)*s.hexPts[i].x + Math.cos(a)*s.hexPts[i].y;
-            
-            const px = s.x + bx + (hx - bx) * s.morphProgress;
-            const py = s.y + by + (hy - by) * s.morphProgress;
-            
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-
-        // particles
-        for(let i=s.particles.length-1; i>=0; i--){
-          let p = s.particles[i];
-          p.x += p.vx; p.y += p.vy;
-          p.life -= 0.05;
-          if(p.life <= 0) s.particles.splice(i,1);
-          else {
-            ctx.fillStyle = `rgba(197, 168, 128, ${p.life})`;
-            ctx.fillRect(p.x, p.y, 2, 2);
-          }
-        }
-      });
-    }
-
-    // SLIDE 4: Step 3 (Gold Resin Fusion)
-    if (state.activeSlide === 4) {
-      const centerX = w > 768 ? w * 0.65 : w / 2;
-      const centerY = h * 0.45;
-      
-      const slide4Time = (state.briefingProgress - 15) / state.slideInterval;
-      if (slide4Time > 0) {
-        const angle = slide4Time * Math.PI * 3.5;
-        const radius = 50 + Math.sin(angle * 2) * 20;
-        const px = centerX + Math.cos(angle) * radius;
-        const py = centerY + Math.sin(angle) * radius;
-        
-        if (state.slide4.drawPath.length === 0 || Math.hypot(px - state.slide4.drawPath[state.slide4.drawPath.length-1].x, py - state.slide4.drawPath[state.slide4.drawPath.length-1].y) > 8) {
-          if (slide4Time < 0.9) {
-            state.slide4.drawPath.push({ x: px, y: py });
-            state.slide4.joinProgress = Math.min(slide4Time / 0.8, 1);
-          }
-        }
-      }
-
-      const gap = 20 * (1 - state.slide4.joinProgress);
-
-      state.slide4.shards.forEach((shard, idx) => {
-        const offsetAngle = shard.angle;
-        const sx = centerX + Math.cos(offsetAngle) * (45 + gap);
-        const sy = centerY + Math.sin(offsetAngle) * (45 + gap);
-
-        const grad = ctx.createRadialGradient(sx, sy, 10, sx, sy, 60);
-        grad.addColorStop(0, '#5e3a1f');
-        grad.addColorStop(1, '#2f1a0b');
-        ctx.fillStyle = grad;
-        
-        ctx.beginPath();
-        for (let i = 0; i < 4; i++) {
-          const a = offsetAngle - Math.PI/6 + (i * Math.PI)/18;
-          const r = (i === 0 || i === 3) ? 25 : 60;
-          const px = sx + Math.cos(a) * r;
-          const py = sy + Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = `rgba(197, 168, 128, ${0.1 + state.slide4.joinProgress*0.4})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-
-      if (state.slide4.drawPath.length > 1) {
-        ctx.strokeStyle = '#e6c888';
-        ctx.lineWidth = 4 + Math.sin(Date.now()/150)*2;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.shadowColor = '#d4af37';
-        ctx.shadowBlur = 15;
-        
-        ctx.beginPath();
-        ctx.moveTo(state.slide4.drawPath[0].x, state.slide4.drawPath[0].y);
-        for (let i = 1; i < state.slide4.drawPath.length; i++) {
-          ctx.lineTo(state.slide4.drawPath[i].x, state.slide4.drawPath[i].y);
-        }
-        ctx.stroke();
-        
-        ctx.shadowBlur = 0;
+    // Auto-progress slide interactions to simulate the old canvas logic completion
+    if (state.activeSlide === 2) {
+      if (state.slide2.collectedCount < 10 && Math.random() < 0.1) {
+        state.slide2.collectedCount++;
+        playClickSnd();
       }
     }
-
-    // SLIDE 5: Step 4 (Stitching & crafting bag)
-    if (state.activeSlide === 5) {
-      const centerX = w > 768 ? w * 0.65 : w / 2;
-      const centerY = h * 0.45;
-
-      const slide5Time = (state.briefingProgress - 20) / state.slideInterval;
-      if (slide5Time > 0) {
-        state.slide5.needles.forEach((n, idx) => {
-          if (!n.clicked && slide5Time > (idx + 1) / 5) {
-            n.clicked = true;
-            state.slide5.stitchCount++;
-            playClickSnd();
-            state.slide5.stitches.push({ x: n.x, y: n.y });
-            
-            if (state.slide5.stitchCount >= 4) {
-              state.slide5.showBag = true;
-            }
-          }
-          if (n.clicked && n.ring < 30) n.ring += 1.5;
-        });
-
-        if (state.slide5.showBag && state.slide5.bagScale < 1.0) {
-          state.slide5.bagScale += 0.05;
-        }
-        if (state.slide5.showBag && state.slide5.traceProgress < 1.0) {
-          state.slide5.traceProgress += 0.02;
-        }
-      }
-
-      if (!state.slide5.showBag) {
-        const grad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, 80);
-        grad.addColorStop(0, '#8b5a2b');
-        grad.addColorStop(1, '#3e2723');
-        ctx.fillStyle = grad;
-        
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, 80, 0, Math.PI * 2);
-        ctx.fill();
-        
-        ctx.strokeStyle = 'rgba(197, 168, 128, 0.3)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        if (state.slide5.stitches.length > 0) {
-          ctx.strokeStyle = '#e6c888';
-          ctx.lineWidth = 2.5;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = 'var(--accent)';
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath();
-          ctx.moveTo(state.slide5.stitches[0].x, state.slide5.stitches[0].y);
-          for (let i = 1; i < state.slide5.stitches.length; i++) {
-            ctx.lineTo(state.slide5.stitches[i].x, state.slide5.stitches[i].y);
-          }
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.shadowBlur = 0;
-        }
-
-        state.slide5.needles.forEach(n => {
-          if (!n.clicked) {
-            ctx.fillStyle = 'var(--accent)';
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = 'var(--accent)';
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            ctx.strokeStyle = 'rgba(197, 168, 128, 0.6)';
-            ctx.lineWidth = 1.5;
-            const sc = 1.0 + Math.sin(Date.now() / 150) * 0.3;
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, 14 * sc, 0, Math.PI * 2);
-            ctx.stroke();
-          } else if (n.ring < 30) {
-            ctx.strokeStyle = `rgba(197, 168, 128, ${1.0 - n.ring/30})`;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, n.ring, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        });
-      } 
-      else {
-        const sc = state.slide5.bagScale;
-        const trace = state.slide5.traceProgress;
-        ctx.save();
-        ctx.translate(centerX, centerY);
-        ctx.scale(sc, sc);
-
-        ctx.strokeStyle = 'var(--accent)';
-        ctx.lineWidth = 3;
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = 'var(--accent)';
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-        
-        // bag path
-        const path = new Path2D();
-        path.arc(0, -20, 50, Math.PI, 0);
-        path.moveTo(-60, -10);
-        path.lineTo(60, -10);
-        path.lineTo(60, 50);
-        path.quadraticCurveTo(60, 70, 40, 70);
-        path.lineTo(-40, 70);
-        path.quadraticCurveTo(-60, 70, -60, 50);
-        path.closePath();
-
-        ctx.fillStyle = 'rgba(12, 29, 19, 0.8)';
-        ctx.fill(path);
-
-        // draw partial stroke for trace effect
-        ctx.setLineDash([800]);
-        ctx.lineDashOffset = 800 * (1 - trace);
-        ctx.stroke(path);
-        ctx.setLineDash([]);
-        
-        if (trace > 0.8) {
-          ctx.strokeStyle = 'rgba(197, 168, 128, 0.7)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(-60, 20);
-          ctx.lineTo(-20, 10);
-          ctx.lineTo(10, 45);
-          ctx.lineTo(60, 30);
-          ctx.stroke();
-          
-          ctx.fillStyle = 'var(--accent)';
-          ctx.shadowBlur = 8;
-          ctx.fillRect(-10, 25, 20, 16);
-        }
-
-        ctx.restore();
+    else if (state.activeSlide === 3) {
+      if (state.slide3.trimmedCount < 6 && Math.random() < 0.1) {
+        state.slide3.trimmedCount++;
+        playClickSnd();
       }
     }
-
-    // SLIDE 6: Step 5 (Agra Forestry Sprout Seed)
-    if (state.activeSlide === 6) {
-      const centerX = w > 768 ? w * 0.65 : w / 2;
-      const centerY = h * 0.55;
-
+    else if (state.activeSlide === 5) {
+      if (state.slide5.stitchCount < 4 && Math.random() < 0.05) {
+        state.slide5.stitchCount++;
+        playClickSnd();
+      }
+    }
+    else if (state.activeSlide === 6) {
       const slide6Time = (state.briefingProgress - 25) / state.slideInterval;
       if (slide6Time > 0.2 && !state.slide6.seedTapped) {
         state.slide6.seedTapped = true;
         playSuccessSnd();
-        
         if (state.ledger.length === 0) {
           state.impact.credits = 0.050;
           state.ledger.unshift({
@@ -1031,80 +690,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           updateWalletBalanceDisplays();
           updateLedgerUI();
-        }
-      }
-
-      if (state.slide6.seedTapped && !state.slide6.treeGrown) {
-        state.slide6.sproutProgress += 0.015;
-        if (state.slide6.sproutProgress >= 1.0) {
-          state.slide6.sproutProgress = 1.0;
-          state.slide6.treeGrown = true;
-          playSuccessSnd();
-        }
-      }
-
-      if (!state.slide6.seedTapped) {
-        ctx.fillStyle = '#55d594';
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = '#55d594';
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, 8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(85, 213, 148, 0.4)';
-        ctx.lineWidth = 2;
-        const scale = 1.0 + Math.sin(Date.now() / 200) * 0.2;
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, 24 * scale, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-      } 
-      else {
-        const p = state.slide6.sproutProgress;
-        
-        ctx.strokeStyle = '#c5a880';
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#c5a880';
-        ctx.lineWidth = 4 * p;
-        ctx.lineCap = 'round';
-        
-        ctx.beginPath();
-        ctx.moveTo(centerX, centerY + 30);
-        ctx.quadraticCurveTo(centerX - 10*p, centerY + 10 - 20*p, centerX, centerY + 30 - 60 * p);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-
-        if (p > 0.5) {
-          const lp = (p - 0.5) * 2; // leaf progress 0 to 1
-          ctx.fillStyle = 'rgba(85, 213, 148, 0.9)';
-          ctx.shadowBlur = 15;
-          ctx.shadowColor = 'rgba(85, 213, 148, 0.8)';
-          ctx.beginPath();
-          ctx.arc(centerX, centerY - 25*lp, 20*lp, 0, Math.PI * 2);
-          ctx.arc(centerX - 15*lp, centerY - 15*lp, 15*lp, 0, Math.PI * 2);
-          ctx.arc(centerX + 15*lp, centerY - 15*lp, 15*lp, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-        
-        if (state.slide6.treeGrown) {
-          state.slide6.particles.forEach(pt => {
-            if(!pt.active && Math.random() < 0.05) pt.active = true;
-            if(pt.active) {
-              pt.y += pt.vy;
-              pt.x += pt.vx;
-              pt.life -= 0.01;
-              if (pt.life <= 0) {
-                pt.y = centerY - 30;
-                pt.x = centerX + (Math.random()-0.5)*40;
-                pt.life = 1.0;
-              }
-              ctx.fillStyle = `rgba(85, 213, 148, ${pt.life})`;
-              ctx.beginPath();
-              ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          });
         }
       }
     }
@@ -1570,11 +1155,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const el = document.createElement('div');
       el.className = `ledger-item ${itemClass}`;
       el.innerHTML = `
+      <div class="ledger-item ${itemClass}">
         <div class="ledger-details">
           <span class="ledger-date">[${item.date}]</span>
           <span class="ledger-desc">${item.desc}</span>
         </div>
         <span class="ledger-amount">${op}${item.amount.toFixed(3)} CC</span>
+      </div>
       `;
       ledgerHistoryList.appendChild(el);
     });
@@ -1584,36 +1171,37 @@ document.addEventListener('DOMContentLoaded', () => {
   redeemBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const cost = parseFloat(btn.getAttribute('data-cost'));
-      const reward = btn.getAttribute('data-reward');
-      const label = btn.parentElement.querySelector('h4').textContent;
+      const rewardId = btn.getAttribute('data-reward');
+      const rewardName = btn.parentElement.querySelector('h4').textContent;
 
-      if (state.impact.credits < cost) {
-        alert('Insufficient CC balance to redeem. Simulate circular accessory quantities inside the Sandbox tab to accumulate credits first!');
-        return;
-      }
-
-      playClickSnd();
-      const confirmRedeem = confirm(`Exchange ${cost.toFixed(3)} CC for "${label}"?`);
-      if (confirmRedeem) {
+      if (state.impact.credits >= cost) {
         state.impact.credits -= cost;
-        updateWalletBalanceDisplays();
-        playSuccessSnd();
-
-        const newTx = {
-          id: `tx-${Math.floor(1000 + Math.random() * 9000)}`,
+        state.ledger.unshift({
+          id: `tx-rdm-${Math.floor(Math.random()*1000)}`,
           date: new Date().toISOString().replace('T', ' ').substring(0, 16),
           type: 'spend',
-          desc: `Redeemed: ${label}`,
+          desc: `Redeemed: ${rewardName}`,
           amount: cost
-        };
-        state.ledger.unshift(newTx);
+        });
+        updateWalletBalanceDisplays();
         updateLedgerUI();
-
-        let code = '';
-        if (reward.includes('MOCK')) {
-          code = reward.split('-')[0] + '-' + Math.floor(100000 + Math.random() * 900000);
-        }
-        alert(`REDEEMED SUCCESSFULLY!\n\nUse coupon code:\n${code}\nat checkout. Code saved to history.`);
+        playSuccessSnd();
+        
+        const originalText = btn.textContent;
+        btn.textContent = `CODE: ${rewardId}`;
+        btn.classList.add('bg-green');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('bg-green');
+        }, 5000);
+      } else {
+        const originalText = btn.textContent;
+        btn.textContent = 'INSUFFICIENT FUNDS';
+        btn.classList.add('text-red');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('text-red');
+        }, 2000);
       }
     });
   });

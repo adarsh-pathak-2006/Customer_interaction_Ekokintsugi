@@ -26,9 +26,18 @@
 
   <!-- STORY BRIEFING THEATER -->
   <div id="briefing-theater" class="theater-overlay">
-    <!-- Active Interaction Canvas Background -->
-    <canvas id="theater-particles"></canvas>
+    <!-- Realistic Background Images -->
+    <div class="theater-backgrounds">
+      <div class="bg-slide active" id="bg-slide-1" style="background-image: url('assets/slide_5_bag.png');"></div>
+      <div class="bg-slide" id="bg-slide-2" style="background-image: url('assets/slide_1_rescue.png');"></div>
+      <div class="bg-slide" id="bg-slide-3" style="background-image: url('assets/slide_2_trim.png');"></div>
+      <div class="bg-slide" id="bg-slide-4" style="background-image: url('assets/slide_3_fusion.png');"></div>
+      <div class="bg-slide" id="bg-slide-5" style="background-image: url('assets/slide_4_stitch.png');"></div>
+      <div class="bg-slide" id="bg-slide-6" style="background-image: url('assets/slide_6_sprout.png');"></div>
+    </div>
     
+    <!-- Active Interaction Canvas Background (Optional for dust/particles) -->
+    <canvas id="theater-particles"></canvas>
     <!-- Gold Ambient Glows -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
@@ -99,7 +108,7 @@
           <h2 class="slide-title font-serif">Assemble the <em>Bag</em>.</h2>
           <p class="slide-body">The new circular leather sheet is hand-stitched using local organic hemp thread, creating a robust luxury bag.</p>
           <div class="interactive-instruction font-mono">
-            <i data-lucide="needle" class="inline w-3 h-3 text-gold"></i>
+            <i data-lucide="scissors" class="inline w-3 h-3 text-gold"></i>
             HAND-STITCHING SHARDS WITH HEMP THREAD...
           </div>
         </div>

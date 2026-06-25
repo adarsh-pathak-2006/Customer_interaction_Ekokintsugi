@@ -27,7 +27,7 @@
   --gold: #c5a880;
 
   /* Fonts */
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: var(--font-sans);
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'Space Mono', monospace;
 
@@ -356,6 +356,42 @@ button {
   min-height: 250px;
 }
 
+/* Realistic Background Images */
+.theater-backgrounds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.5s ease-in-out, transform 8s ease-out;
+}
+
+.bg-slide::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to right, rgba(12, 29, 19, 0.95) 0%, rgba(12, 29, 19, 0.4) 50%, transparent 100%);
+}
+
+.bg-slide.active {
+  opacity: 0.6;
+  transform: scale(1);
+}
+
 .story-slide {
   position: absolute;
   width: 100%;
@@ -587,6 +623,33 @@ button {
   padding-left: 1.35rem;
   color: var(--accent-light);
 }
+
+/* Glassmorphic Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(197, 168, 128, 0.2);
+  border-radius: 4px;
+  outline: none;
+  border: 1px solid rgba(197, 168, 128, 0.1);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
 .nav-item.active {
   opacity: 1;
   background: var(--accent);
@@ -720,6 +783,13 @@ button {
   background: rgba(255, 255, 255, 0.08);
   outline: none;
   margin-bottom: 0.4rem;
+}
+.blueprint-vector-wrapper {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  background: url('assets/blueprint_bg.png') center/cover no-repeat;
+  overflow: hidden;
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -856,7 +926,7 @@ button {
   max-width: 500px;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--primary-dark);
+  background: url('assets/reforest_map_bg.png') center/cover no-repeat;
   border: 1px solid rgba(255, 255, 255, 0.02);
   position: relative;
 }
@@ -864,7 +934,7 @@ button {
 #reforest-map-canvas {
   display: block;
   cursor: crosshair;
-  background: radial-gradient(circle at center, #1b3d2b 0%, #0d1e15 100%);
+  background: transparent;
   width: 100%;
   height: auto;
 }
