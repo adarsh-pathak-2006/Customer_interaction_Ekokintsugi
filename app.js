@@ -643,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.clearRect(0, 0, w, h);
 
     // Draw subtle dust particles over the realistic images
-    ctx.fillStyle = 'rgba(197, 168, 128, 0.4)';
+    ctx.fillStyle = 'rgba(197, 168, 128, 0.8)';
     dustParticles.forEach(p => {
       p.x += p.vx / w;
       p.y += p.vy / h;
@@ -905,7 +905,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctxMap.stroke();
     }
 
-    ctxMap.fillStyle = 'rgba(197, 168, 128, 0.4)';
+    ctxMap.fillStyle = 'rgba(197, 168, 128, 0.8)';
     ctxMap.font = '10px Space Mono';
     ctxMap.textAlign = 'center';
     ctxMap.textBaseline = 'middle';
@@ -951,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctxMap.fill();
       }
       else {
-        ctxMap.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctxMap.fillStyle = 'rgba(0, 0, 0, 0.15)';
         ctxMap.beginPath();
         ctxMap.arc(cx, cy, 1.5, 0, Math.PI * 2);
         ctxMap.fill();
